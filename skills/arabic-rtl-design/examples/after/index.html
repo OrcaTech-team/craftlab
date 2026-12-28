@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دفتر - لوحة التحكم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --ink: #0F0F14;
+    --muted: #5A6672;
+    --line: #E2E9F0;
+    --surface: #FFFFFF;
+    --bg: #F4F7FA;
+    --brand: #1F6FA5;
+    --brand-soft: #E7F1F8;
+    --cyan: #2EA3D0;
+    --ok: #1B7F5A;
+    --radius: 14px;
+    --font-ar: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { font-family: var(--font-ar); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 1.0625rem;      /* 17px */
+    line-height: 1.75;
+    letter-spacing: normal;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { margin: 0; line-height: 1.4; font-weight: 600; }
+  h1 { font-size: 1.625rem; }
+  h2 { font-size: 1.1875rem; }
+  p { margin: 0; }
+  a { color: var(--brand); text-decoration: none; }
+  .wrap { max-inline-size: 1120px; margin-inline: auto; padding-inline: 24px; padding-block: 28px 56px; }
+
+  header.topbar {
+    background: var(--surface);
+    border-block-end: 1px solid var(--line);
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 10;
+  }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding-block: 14px;
+    max-inline-size: 1120px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1875rem; }
+  .brand svg { inline-size: 30px; block-size: 30px; }
+  nav.main { display: flex; gap: 22px; font-size: 0.9375rem; font-weight: 500; color: var(--muted); }
+  nav.main a[aria-current="page"] { color: var(--brand); font-weight: 600; }
+  .user-chip {
+    margin-inline-start: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .avatar {
+    inline-size: 34px; block-size: 34px; border-radius: 50%;
+    background: var(--brand-soft); color: var(--brand);
+    display: grid; place-items: center; font-weight: 600;
+  }
+
+  .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-block-end: 22px; }
+  .page-head p { color: var(--muted); font-size: 0.9375rem; margin-block-start: 4px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--brand); color: #fff; border: 0;
+    padding-block: 11px; padding-inline: 18px;
+    border-radius: 10px; font: inherit; font-weight: 600; font-size: 0.9375rem;
+    cursor: pointer;
+  }
+  .btn.secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-block-end: 22px; }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding-block: 18px; padding-inline: 18px;
+  }
+  .kpi .label { color: var(--muted); font-size: 0.9375rem; font-weight: 500; }
+  .kpi .value { font-size: 1.75rem; font-weight: 700; line-height: 1.3; margin-block-start: 6px; }
+  .kpi .value .unit { font-size: 0.9375rem; font-weight: 500; color: var(--muted); margin-inline-start: 4px; }
+  .kpi .delta { font-size: 0.875rem; color: var(--ok); font-weight: 500; }
+  .kpi .delta.flat { color: var(--muted); }
+
+  .cols { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; margin-block-end: 22px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding-block: 20px; padding-inline: 20px;
+  }
+  .card > header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-block-end: 18px; }
+  .card > header .hint { color: var(--muted); font-size: 0.875rem; }
+
+  .chart { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; block-size: 250px; padding-block-start: 8px; border-block-end: 1px solid var(--line); }
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; block-size: 100%; justify-content: flex-end; }
+  .bar-col .amount { font-size: 0.8125rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bar { inline-size: 100%; max-inline-size: 46px; background: linear-gradient(180deg, var(--cyan), var(--brand)); border-radius: 8px 8px 4px 4px; }
+  .bar-col .month { font-size: 0.875rem; color: var(--muted); }
+
+  form.add { display: grid; gap: 14px; }
+  .field { display: grid; gap: 6px; }
+  .field label { font-size: 0.9375rem; font-weight: 500; }
+  .req { color: #B42318; margin-inline-start: 4px; }
+  .field input, .field select {
+    font: inherit; font-size: 0.9375rem;
+    padding-block: 10px; padding-inline: 12px;
+    border: 1px solid var(--line); border-radius: 10px; background: #FBFCFE; color: var(--ink);
+    inline-size: 100%;
+  }
+  .field input:focus, .field select:focus { outline: 2px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
+  .ltr-field { direction: ltr; text-align: end; }
+  .help { font-size: 0.8125rem; color: var(--muted); }
+  .form-actions { display: flex; gap: 10px; align-items: center; }
+
+  table { inline-size: 100%; border-collapse: collapse; }
+  caption { text-align: start; font-weight: 600; font-size: 1.1875rem; margin-block-end: 14px; }
+  th, td { padding-block: 12px; padding-inline: 12px; text-align: start; border-block-end: 1px solid var(--line); font-size: 0.9375rem; }
+  thead th { color: var(--muted); font-weight: 600; font-size: 0.875rem; }
+  tbody tr:last-child td { border-block-end: 0; }
+  .num { text-align: end; font-variant-numeric: tabular-nums; }
+  .actions-col { text-align: end; }
+  .pill { display: inline-block; padding-block: 2px; padding-inline: 10px; border-radius: 999px; font-size: 0.8125rem; font-weight: 600; }
+  .pill.ok { background: #E7F5EF; color: var(--ok); }
+
+  .note { color: var(--muted); font-size: 0.875rem; }
+
+  @media (max-width: 900px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .cols { grid-template-columns: 1fr; }
+    nav.main { display: none; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding-inline: 16px; }
+    h1 { font-size: 1.375rem; }
+    .kpi .value { font-size: 1.5rem; }
+    .chart { block-size: 160px; }
+    .bar-col .month { font-size: 0.8125rem; }
+    table { font-size: 0.9375rem; }
+    th:nth-child(4), td:nth-child(4) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="brand">
+      <svg viewBox="0 0 32 32" role="img" aria-label="دفتر">
+        <rect width="32" height="32" rx="9" fill="#1F6FA5"/>
+        <path d="M9 9h9a5 5 0 0 1 0 10h-4v4H9z" fill="#fff"/>
+        <circle cx="18" cy="14" r="2.4" fill="#1F6FA5"/>
+      </svg>
+      دفتر
+    </span>
+    <nav class="main">
+      <a href="#" aria-current="page">لوحة التحكم</a>
+      <a href="#">الطلبات</a>
+      <a href="#">العملاء</a>
+      <a href="#">التقارير</a>
+    </nav>
+    <span class="user-chip"><span class="avatar">م</span> منى عبد الرحمن</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <div>
+      <h1>لوحة التحكم</h1>
+      <p>ملخص أداء العيادة في ديسمبر 2026، محدث قبل 4 دقائق.</p>
+    </div>
+    <button class="btn" type="button">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+      طلب جديد
+    </button>
+  </div>
+
+  <section class="kpis" aria-label="المؤشرات الرئيسية">
+    <div class="kpi">
+      <p class="label">إجمالي الإيرادات</p>
+      <p class="value"><bdi>84,500</bdi><span class="unit">ج.م</span></p>
+      <p class="delta">+12% عن الشهر الماضي</p>
+    </div>
+    <div class="kpi">
+      <p class="label">عدد الطلبات</p>
+      <p class="value"><bdi>1,284</bdi></p>
+      <p class="delta">+86 طلبًا</p>
+    </div>
+    <div class="kpi">
+      <p class="label">متوسط قيمة الطلب</p>
+      <p class="value"><bdi>65.8</bdi><span class="unit">ج.م</span></p>
+      <p class="delta flat">دون تغيير</p>
+    </div>
+    <div class="kpi">
+      <p class="label">نسبة التجديد</p>
+      <p class="value"><bdi>92</bdi><span class="unit">%</span></p>
+      <p class="delta">+3 نقاط</p>
+    </div>
+  </section>
+
+  <div class="cols">
+    <section class="card" aria-labelledby="chart-title">
+      <header>
+        <h2 id="chart-title">الإيرادات الشهرية</h2>
+        <span class="hint">آخر 6 أشهر، بالجنيه المصري</span>
+      </header>
+      <div class="chart" role="img" aria-label="الإيرادات الشهرية من يوليو إلى ديسمبر 2026">
+        <div class="bar-col"><span class="amount"><bdi>12,400</bdi></span><div class="bar" style="height:50%"></div><span class="month">يوليو</span></div>
+        <div class="bar-col"><span class="amount"><bdi>15,800</bdi></span><div class="bar" style="height:64%"></div><span class="month">أغسطس</span></div>
+        <div class="bar-col"><span class="amount"><bdi>18,200</bdi></span><div class="bar" style="height:74%"></div><span class="month">سبتمبر</span></div>
+        <div class="bar-col"><span class="amount"><bdi>16,900</bdi></span><div class="bar" style="height:69%"></div><span class="month">أكتوبر</span></div>
+        <div class="bar-col"><span class="amount"><bdi>21,300</bdi></span><div class="bar" style="height:87%"></div><span class="month">نوفمبر</span></div>
+        <div class="bar-col"><span class="amount"><bdi>24,600</bdi></span><div class="bar" style="height:100%"></div><span class="month">ديسمبر</span></div>
+      </div>
+      <p class="note" style="margin-block-start: 12px">المصدر: فواتير الاشتراكات المدفوعة في دفتر، ديسمبر 2026.</p>
+    </section>
+
+    <section class="card" aria-labelledby="add-title">
+      <header>
+        <h2 id="add-title">إضافة عميل</h2>
+      </header>
+      <form class="add" novalidate>
+        <div class="field">
+          <label for="name">الاسم بالكامل <span class="req" aria-hidden="true">*</span></label>
+          <input id="name" name="name" type="text" dir="auto" autocomplete="name" placeholder="مثال: أحمد سمير">
+        </div>
+        <div class="field">
+          <label for="phone">رقم الموبايل <span class="req" aria-hidden="true">*</span></label>
+          <input id="phone" name="phone" type="tel" dir="ltr" inputmode="numeric" autocomplete="tel" class="ltr-field" placeholder="+20 100 123 4567">
+          <span class="help">11 رقمًا يبدأ بـ 01، ويُقبل بالصيغة الدولية.</span>
+        </div>
+        <div class="field">
+          <label for="email">البريد الإلكتروني</label>
+          <input id="email" name="email" type="email" dir="ltr" autocomplete="email" class="ltr-field" placeholder="name@clinic.com">
+        </div>
+        <div class="field">
+          <label for="plan">الباقة</label>
+          <select id="plan" name="plan">
+            <option>الأساسية - 250 ج.م شهريًا</option>
+            <option>المتقدمة - 480 ج.م شهريًا</option>
+            <option>البريميوم - 900 ج.م شهريًا</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button class="btn" type="submit">أضف العميل</button>
+          <button class="btn secondary" type="button">إلغاء</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <section class="card">
+    <table>
+      <caption>آخر الطلبات</caption>
+      <thead>
+        <tr>
+          <th scope="col">العميل</th>
+          <th scope="col">رقم الطلب</th>
+          <th scope="col" class="num">المبلغ</th>
+          <th scope="col">التاريخ</th>
+          <th scope="col" class="actions-col">الحالة</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">منى عبد الرحمن</th>
+          <td><bdi>DR-1042</bdi></td>
+          <td class="num"><bdi>1,250</bdi> ج.م</td>
+          <td>28 ديسمبر 2026</td>
+          <td class="actions-col"><span class="pill ok">مدفوع</span></td>
+        </tr>
+        <tr>
+          <th scope="row">أحمد سمير</th>
+          <td><bdi>DR-1041</bdi></td>
+          <td class="num"><bdi>480</bdi> ج.م</td>
+          <td>28 ديسمبر 2026</td>
+          <td class="actions-col"><span class="pill ok">مدفوع</span></td>
+        </tr>
+        <tr>
+          <th scope="row">سلمى فؤاد</th>
+          <td><bdi>DR-1039</bdi></td>
+          <td class="num"><bdi>2,300</bdi> ج.م</td>
+          <td>27 ديسمبر 2026</td>
+          <td class="actions-col"><span class="pill ok">مدفوع</span></td>
+        </tr>
+        <tr>
+          <th scope="row">كريم مصطفى</th>
+          <td><bdi>DR-1036</bdi></td>
+          <td class="num"><bdi>320</bdi> ج.م</td>
+          <td>27 ديسمبر 2026</td>
+          <td class="actions-col"><span class="pill ok">مدفوع</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">الأرقام بالجنيه المصري، والأسعار شاملة ضريبة القيمة المضافة 14%.</p>
+  </section>
+</main>
+</body>
+</html>

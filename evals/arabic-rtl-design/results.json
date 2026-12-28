@@ -1,0 +1,11 @@
+{
+  "baseline": {
+    "errors": 27,
+    "warnings": 14
+  },
+  "with-skill": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "_grader": "skills/arabic-rtl-design/scripts/rtl-audit.mjs"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "craftlab",
+  "owner": {
+    "name": "OrcaTech"
+  },
+  "metadata": {
+    "description": "Agent skills for Arabic and MENA work, from OrcaTech.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "craftlab",
+      "description": "Arabic RTL design, Arabic research, Arabic data visualization, MENA market briefs.",
+      "version": "1.0.0",
+      "source": "./"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  html, body { margin: 0; padding: 0; }
+  .banner {
+    position: relative; width: 1280px; height: 640px; overflow: hidden;
+    background:
+      radial-gradient(1100px 620px at 78% 8%, #10344a 0%, rgba(16,52,74,0) 62%),
+      radial-gradient(900px 700px at 8% 92%, #0b2434 0%, rgba(11,36,52,0) 60%),
+      linear-gradient(135deg, #0B0D11 0%, #0F1B26 52%, #0A1720 100%);
+    font-family: Inter, system-ui, sans-serif; color: #EAF2F8;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(79,179,232,.075) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(79,179,232,.075) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(120% 100% at 60% 40%, #000 30%, transparent 78%);
+  }
+  .glow { position: absolute; width: 520px; height: 520px; right: -120px; top: -180px;
+    background: radial-gradient(circle, rgba(46,163,208,.28) 0%, rgba(46,163,208,0) 68%); }
+  .tile {
+    position: absolute; left: 96px; top: 150px; width: 340px; height: 340px;
+    border-radius: 40px; background: linear-gradient(160deg, rgba(31,111,165,.35), rgba(10,18,26,.85));
+    border: 1px solid rgba(79,179,232,.28);
+    box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap: 14px; padding: 30px;
+  }
+  .cell { border-radius: 18px; background: rgba(7,20,30,.55); border: 1px solid rgba(79,179,232,.18); display: grid; place-items: center; }
+  .cell svg { width: 54px; height: 54px; }
+  .right { position: absolute; left: 500px; top: 168px; }
+  .accent { width: 56px; height: 5px; border-radius: 3px; background: #2EA3D0; margin-bottom: 30px; }
+  .word { font-size: 92px; font-weight: 700; letter-spacing: -.03em; line-height: 1; color: #F4F9FC; }
+  .tag { margin-top: 22px; font-size: 27px; font-weight: 400; color: #9FB6C6; letter-spacing: -.01em; }
+  .tag-ar { margin-top: 10px; font-family: "IBM Plex Sans Arabic", Inter, sans-serif; font-size: 24px; color: #7FA3BA; direction: rtl; }
+  .footer { position: absolute; left: 96px; bottom: 54px; font-size: 20px; color: #8FA6B6; }
+  .footer b { color: #DCE8F0; font-weight: 600; }
+  .chips { position: absolute; left: 500px; top: 470px; display: flex; gap: 10px; }
+  .chip { font-size: 15px; color: #A9C6D8; border: 1px solid rgba(79,179,232,.28); border-radius: 999px; padding: 7px 14px; background: rgba(31,111,165,.14); }
+</style>
+</head>
+<body>
+<div class="banner">
+  <div class="glow"></div>
+  <div class="grid"></div>
+  <div class="tile">
+    <div class="cell"><svg viewBox="0 0 48 48" fill="none" stroke="#4FB3E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M30 12H14a4 4 0 0 0-4 4v16"/><path d="M24 6 34 16 24 26"/><path d="M38 26v6a4 4 0 0 1-4 4H20"/></svg></div>
+    <div class="cell"><svg viewBox="0 0 48 48" fill="none" stroke="#4FB3E8" stroke-width="3" stroke-linecap="round"><circle cx="21" cy="21" r="11"/><path d="M29 29l10 10"/><path d="M17 21h8M21 17v8"/></svg></div>
+    <div class="cell"><svg viewBox="0 0 48 48" fill="none" stroke="#4FB3E8" stroke-width="3" stroke-linecap="round"><path d="M10 38V26M20 38V16M30 38V22M40 38V10"/></svg></div>
+    <div class="cell"><svg viewBox="0 0 48 48" fill="none" stroke="#4FB3E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20l12-8 12 8v18H12z"/><path d="M20 38V26h8v12"/></svg></div>
+  </div>
+  <div class="right">
+    <div class="accent"></div>
+    <div class="word">craftlab</div>
+    <div class="tag">Agent skills for Arabic and MENA work.</div>
+    <div class="tag-ar">مهارات للوكلاء في العمل العربي</div>
+  </div>
+  <div class="chips">
+    <span class="chip">arabic-rtl-design</span>
+    <span class="chip">arabic-research</span>
+    <span class="chip">arabic-data-viz</span>
+    <span class="chip">mena-market-brief</span>
+  </div>
+  <div class="footer"><b>OrcaTech</b> · orcatech.online</div>
+</div>
+</body>
+</html>

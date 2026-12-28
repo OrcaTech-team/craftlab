@@ -1,0 +1,22 @@
+{
+  "name": "craftlab",
+  "interface": {
+    "displayName": "OrcaTech Craftlab"
+  },
+  "plugins": [
+    {
+      "name": "craftlab",
+      "version": "1.0.0",
+      "description": "Agent skills for Arabic and MENA work, from OrcaTech.",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

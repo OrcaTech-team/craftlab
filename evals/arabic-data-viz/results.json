@@ -1,0 +1,11 @@
+{
+  "baseline": {
+    "errors": 5,
+    "warnings": 6
+  },
+  "with-skill": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "_grader": "skills/arabic-data-viz/scripts/viz-audit.mjs"
+}

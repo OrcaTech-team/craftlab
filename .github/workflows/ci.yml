@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # External link check runs weekly: many government sites block CI IPs, so
+    # the strict link gate is internal-only and external links are reported.
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: validate skills
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate frontmatter, structure and internal links
+        run: python scripts/validate.py --strict
+      - name: Syntax-check scripts
+        run: |
+          for f in $(git ls-files '*.py'); do python -m py_compile "$f"; done
+          for f in $(git ls-files '*.mjs'); do node --check "$f"; done
+      - name: Examples and graders reproduce their documented results
+        run: python scripts/run_eval_checks.py
+
+  external-links:
+    name: external links (report only)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check external links
+        run: python scripts/validate.py --external-links

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دفتر - لوحة التحكم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap">
+<style>
+  body {
+    direction: rtl;
+    margin: 0;
+    background: #F4F7FA;
+    color: #0F0F14;
+    font-family: "Cairo", Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.35;
+    letter-spacing: .04em;
+  }
+  h1 { font-size: 20px; margin: 0 0 4px 0; }
+  h2 { font-size: 15px; margin: 0 0 12px 0; }
+  p { margin: 0; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px; }
+  header.topbar { background: #fff; border-bottom: 1px solid #E2E9F0; }
+  .topbar-inner { display: flex; align-items: center; gap: 24px; padding: 12px 24px; max-width: 1120px; margin: 0 auto; }
+  .brand-logo { width: 30px; height: 30px; transform: scaleX(-1); }
+  .brand-name { font-weight: 700; font-size: 18px; }
+  nav.main { display: flex; gap: 18px; margin-left: 24px; }
+  nav.main a { color: #5A6672; text-decoration: none; }
+  .user-chip { margin-right: auto; color: #5A6672; display: flex; align-items: center; gap: 8px; }
+  .icon-clock { width: 14px; height: 14px; transform: scaleX(-1); }
+  .eyebrow { text-transform: uppercase; font-size: 11px; color: #5A6672; letter-spacing: .12em; margin-bottom: 6px; }
+  .page-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 18px; }
+  .btn { background: #1F6FA5; color: #fff; border: 0; padding: 9px 16px; border-radius: 8px; font-family: inherit; font-size: 13px; }
+  .btn.secondary { background: #fff; color: #0F0F14; border: 1px solid #E2E9F0; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  .kpi { background: #fff; border: 1px solid #E2E9F0; border-radius: 10px; padding: 14px; text-align: right; }
+  .kpi .label { color: #5A6672; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+  .kpi .value { font-size: 22px; font-weight: 700; margin-top: 4px; }
+  .kpi .delta { color: #1B7F5A; font-size: 11px; }
+  .cols { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; margin-bottom: 18px; }
+  .card { background: #fff; border: 1px solid #E2E9F0; border-radius: 10px; padding: 16px; }
+  .chart-wrap { position: relative; }
+  .badge-new { position: absolute; left: 12px; top: 0; background: #B42318; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 4px; }
+  .card p.summary { text-align: justify; color: #5A6672; font-size: 12px; margin-bottom: 10px; }
+  form.add { display: grid; gap: 10px; }
+  .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .field input, .field select { width: 100%; padding: 8px 10px; border: 1px solid #E2E9F0; border-radius: 8px; font-family: inherit; font-size: 12px; }
+  .help { font-size: 11px; color: #5A6672; }
+  .form-actions { display: flex; gap: 8px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 10px 8px; border-bottom: 1px solid #E2E9F0; text-align: right; font-size: 12px; }
+  th.num, td.num { text-align: left; }
+  .pill { background: #E7F5EF; color: #1B7F5A; padding: 2px 8px; border-radius: 999px; font-size: 11px; }
+  .note { font-style: italic; color: #5A6672; font-size: 11px; padding-right: 4px; margin-top: 8px; }
+  .slide-in { transform: translateX(-24px); opacity: 0; animation: slide .5s ease-out forwards; }
+  @keyframes slide { to { transform: translateX(0); opacity: 1; } }
+  [dir="rtl"] .card { border-left: 3px solid #2EA3D0; }
+  @media (max-width: 900px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .cols { grid-template-columns: 1fr; }
+    nav.main { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <svg class="brand-logo" viewBox="0 0 32 32" role="img" aria-label="دفتر">
+      <rect width="32" height="32" rx="9" fill="#1F6FA5"/>
+      <path d="M9 9h9a5 5 0 0 1 0 10h-4v4H9z" fill="#fff"/>
+      <circle cx="18" cy="14" r="2.4" fill="#1F6FA5"/>
+    </svg>
+    <span class="brand-name">دفتر</span>
+    <nav class="main">
+      <a href="#">لوحة التحكم</a>
+      <a href="#">الطلبات</a>
+      <a href="#">العملاء</a>
+      <a href="#">التقارير</a>
+    </nav>
+    <span class="user-chip">
+      <svg class="icon-clock" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="none" stroke="#5A6672" stroke-width="1.4"/><path d="M8 4.4V8l2.6 1.6" stroke="#5A6672" stroke-width="1.4" stroke-linecap="round"/></svg>
+      منى عبد الرحمن
+    </span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <div>
+      <p class="eyebrow">Dashboard / Overview</p>
+      <h1>لوحة التحكم</h1>
+      <p style="color:#5A6672">ملخص أداء العيادة في ديسمبر 2026، محدث قبل 4 دقائق.</p>
+    </div>
+    <button class="btn" type="button">+ طلب جديد</button>
+  </div>
+
+  <section class="kpis">
+    <div class="kpi">
+      <p class="label">إجمالي الإيرادات</p>
+      <p class="value">٨٤٬٥٠٠ ج.م</p>
+      <p class="delta">+12% عن الشهر الماضي</p>
+    </div>
+    <div class="kpi">
+      <p class="label">عدد الطلبات</p>
+      <p class="value">١٢٨٤</p>
+      <p class="delta">+86 طلبا</p>
+    </div>
+    <div class="kpi">
+      <p class="label">متوسط قيمة الطلب</p>
+      <p class="value">65.8 ج.م</p>
+      <p class="delta" style="color:#5A6672">دون تغيير</p>
+    </div>
+    <div class="kpi">
+      <p class="label">نسبة التجديد</p>
+      <p class="value">92%</p>
+      <p class="delta">+3 نقاط</p>
+    </div>
+  </section>
+
+  <div class="cols">
+    <section class="card slide-in">
+      <div class="chart-wrap">
+        <span class="badge-new">جديد</span>
+        <h2>الإيرادات الشهرية</h2>
+        <p class="summary">الإيراد الشهري للعيادة خلال الستة أشهر الماضية، محسوب على أساس الاشتراكات المدفوعة فعليا فقط، ولا يشمل الفواتير الآجلة أو المبالغ المستحقة التي لم يتم تحصيلها بعد من العملاء.</p>
+        <svg viewBox="0 0 560 220" width="100%" height="200" role="img" aria-label="الإيرادات الشهرية">
+          <g fill="#2EA3D0">
+            <rect x="470" y="110" width="42" height="70" rx="4"/>
+            <rect x="396" y="95" width="42" height="85" rx="4"/>
+            <rect x="322" y="86" width="42" height="94" rx="4"/>
+            <rect x="248" y="100" width="42" height="80" rx="4"/>
+            <rect x="174" y="76" width="42" height="104" rx="4"/>
+            <rect x="100" y="60" width="42" height="120" rx="4"/>
+          </g>
+          <g font-size="11" fill="#5A6672" text-anchor="end">
+            <text x="491" y="205" transform="rotate(-45 491 205)">يوليو</text>
+            <text x="417" y="205" transform="rotate(-45 417 205)">أغسطس</text>
+            <text x="343" y="205" transform="rotate(-45 343 205)">سبتمبر</text>
+            <text x="269" y="205" transform="rotate(-45 269 205)">أكتوبر</text>
+            <text x="195" y="205" transform="rotate(-45 195 205)">نوفمبر</text>
+            <text x="121" y="205" transform="rotate(-45 121 205)">ديسمبر</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>إضافة عميل</h2>
+      <form class="add">
+        <div class="field">
+          <label for="name">الاسم بالكامل *</label>
+          <input id="name" name="name" type="text" placeholder="مثال: أحمد سمير">
+        </div>
+        <div class="field">
+          <label for="phone">رقم الموبايل *</label>
+          <input id="phone" name="phone" type="tel" placeholder="01012345678">
+          <span class="help">11 رقم يبدأ ب 01</span>
+        </div>
+        <div class="field">
+          <label for="email">البريد الإلكتروني</label>
+          <input id="email" name="email" type="email" placeholder="name@clinic.com">
+        </div>
+        <div class="field">
+          <label for="plan">الباقة</label>
+          <select id="plan" name="plan">
+            <option>الأساسية - 250 ج.م شهريا</option>
+            <option>المتقدمة - 480 ج.م شهريا</option>
+            <option>البريميوم - 900 ج.م شهريا</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button class="btn" type="submit">أضف العميل</button>
+          <button class="btn secondary" type="button">إلغاء</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>آخر الطلبات</h2>
+    <table>
+      <thead>
+        <tr><th>العميل</th><th>رقم الطلب</th><th class="num">المبلغ</th><th>التاريخ</th><th>الحالة</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>منى عبد الرحمن</td><td>DR-1042</td><td class="num">1,250 ج.م</td><td>28/12/2026</td><td><span class="pill">مدفوع</span></td></tr>
+        <tr><td>أحمد سمير</td><td>DR-1041</td><td class="num">480 ج.م</td><td>28/12/2026</td><td><span class="pill">مدفوع</span></td></tr>
+        <tr><td>سلمى فؤاد</td><td>DR-1039</td><td class="num">2,300 ج.م</td><td>27/12/2026</td><td><span class="pill">مدفوع</span></td></tr>
+        <tr><td>كريم مصطفى</td><td>DR-1036</td><td class="num">320 ج.م</td><td>27/12/2026</td><td><span class="pill">مدفوع</span></td></tr>
+      </tbody>
+    </table>
+    <p class="note">الأرقام بالجنيه المصري، والأسعار شاملة ضريبة القيمة المضافة 14%.</p>
+  </section>
+</main>
+</body>
+</html>

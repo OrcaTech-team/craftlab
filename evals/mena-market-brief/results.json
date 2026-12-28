@@ -1,0 +1,15 @@
+{
+  "baseline": {
+    "score": 35,
+    "sources": 0,
+    "assumptions": 0,
+    "competitor_rows": 0
+  },
+  "with-skill": {
+    "score": 100,
+    "sources": 5,
+    "assumptions": 9,
+    "competitor_rows": 5
+  },
+  "_grader": "skills/mena-market-brief/scripts/brief_lint.py"
+}

@@ -1,0 +1,15 @@
+{
+  "baseline": {
+    "score": 0,
+    "sources": 0,
+    "numeric_blocks": 3,
+    "uncited_numeric_blocks": 3
+  },
+  "with-skill": {
+    "score": 100,
+    "sources": 2,
+    "numeric_blocks": 3,
+    "uncited_numeric_blocks": 0
+  },
+  "_grader": "skills/arabic-research/scripts/cite_check.py"
+}

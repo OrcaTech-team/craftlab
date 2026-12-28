@@ -1,0 +1,11 @@
+{
+  "name": "craftlab",
+  "version": "1.0.0",
+  "description": "Agent skills for Arabic and MENA work: RTL interface craft, source-grounded Arabic research, Arabic data visualization, and MENA market briefs.",
+  "author": {
+    "name": "OrcaTech"
+  },
+  "repository": "https://github.com/OrcaTech-team/craftlab",
+  "license": "MIT",
+  "keywords": ["arabic", "rtl", "mena", "agent-skills", "research", "data-visualization", "market-research"]
+}
