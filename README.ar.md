@@ -72,11 +72,12 @@
 
 ```bash
 # مهارة واحدة
-npx skills add OrcaTech-team/craftlab --skill arabic-rtl-design
+npx skills add OrcaTech-team/craftlab --skill arabic-rtl-design --yes
 
 # استعراض ما في المستودع
 npx skills add OrcaTech-team/craftlab --list
 ```
+‏`--yes` تتخطى سؤال التأكيد؛ شيلها لو عايز يتسألك.
 
 أو استنسخ واربط:
 

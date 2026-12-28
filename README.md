@@ -79,15 +79,17 @@ One command, into any agent that reads `SKILL.md` skills:
 
 ```bash
 # one skill
-npx skills add OrcaTech-team/craftlab --skill arabic-rtl-design
+npx skills add OrcaTech-team/craftlab --skill arabic-rtl-design --yes
 
 # browse what is in the repo
 npx skills add OrcaTech-team/craftlab --list
 
 # all four
 npx skills add OrcaTech-team/craftlab --skill arabic-rtl-design --skill arabic-research \
-  --skill arabic-data-viz --skill mena-market-brief
+  --skill arabic-data-viz --skill mena-market-brief --yes
 ```
+
+`--yes` skips the confirmation prompt; drop it if you want to be asked.
 
 Clone and symlink, if you keep skills in a directory your agent already reads:
 
