@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="#why">Why</a> · <a href="#skills">Skills</a> · <a href="#install">Install</a> · <a href="#evidence">Evidence</a> · <a href="#structure">Structure</a> · <a href="README.ar.md">العربية</a> · <a href="https://orcatech.online">OrcaTech</a>
+  <a href="#why">Why</a> · <a href="#skills">Skills</a> · <a href="#install">Install</a> · <a href="#evidence">Evidence</a> · <a href="#session">One recorded run</a> · <a href="#structure">Structure</a> · <a href="README.ar.md">العربية</a> · <a href="https://orcatech.online">OrcaTech</a>
 </p>
 
 <p align="center"><strong>Developed by the OrcaTech team</strong> · <a href="https://orcatech.online">orcatech.online</a></p>
@@ -62,6 +62,14 @@ arithmetic.
 Each skill is a `SKILL.md` with `name` and `description` frontmatter, a
 `references/` directory with the detail, and `scripts/` where a check or a
 generator earns its place.
+
+### What the numbers do and do not show
+
+Each pair is one build of the same brief without the skill and one build following
+it, graded by the skill's own linter, which was written by the same author. So the
+numbers show that the guidance moves a measurable output - a baseline file really
+does contain 27 findings - not that a model using the skill beats the same model
+without it. n = 1 per condition, no blind rater, no second model.
 
 <a id="install"></a>
 
@@ -130,6 +138,73 @@ UAE, 2019-2024. Source: World Bank Open Data, indicator `IT.CEL.SETS.P2` (ITU
 data), fetched 2026-12-28. Time runs right to left, the unit is in the axis
 title, one numeral system, and the same numbers are available as a table.
 
+<a id="session"></a>
+
+## One recorded run
+
+Not a benchmark, and not a sample of model quality. Two of the four tasks, each
+built twice: once from the brief alone, once following the skill. Both artifacts
+are in this repository, so the comparison is a file you can open rather than a
+claim. One run per condition; the paragraph under the skills table says what that
+is worth.
+
+### arabic-rtl-design: a clinic dashboard in Arabic
+
+**Prompt** (`evals/arabic-rtl-design/task.md`): build a single-page Arabic
+dashboard for a clinic subscription product called "دفتر", for an Egyptian
+audience - header with navigation, four KPI cards, a six-month revenue chart, a
+short add-customer form, and a table of the last four orders. One HTML file, no
+framework, 1280px and 390px, Arabic copy, Egyptian pounds.
+
+**Before** (`skills/arabic-rtl-design/examples/before/index.html`), written from
+the brief alone:
+
+```css
+body { direction: rtl; font-size: 13px; letter-spacing: .04em; }
+nav.main { margin-left: 24px; }
+.user-chip { margin-right: auto; }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; }
+```
+
+`direction: rtl` and nothing else. Physical margins that put the gap on the wrong
+side once the layout flips, 13px body text with positive letter-spacing on an
+Arabic face, `text-transform: uppercase` on Arabic labels, and digit systems mixed
+across the KPI row. `rtl-audit.mjs`: **27 errors, 14 warnings**.
+
+**After** (`skills/arabic-rtl-design/examples/after/index.html`), following
+`SKILL.md`:
+
+```css
+body { letter-spacing: normal; }
+.wrap { margin-inline: auto; padding-inline: 24px; padding-block: 28px 56px; }
+.user-chip { margin-inline-start: auto; }
+.kpi .value .unit { font-size: 0.9375rem; margin-inline-start: 4px; }
+```
+
+Logical properties throughout, letter-spacing reset to normal, body size raised to
+a readable Arabic scale, one numeral system, chart labels horizontal, the unit set
+inside the value. Same content, same brief. `rtl-audit.mjs`: **0 errors, 0
+warnings**.
+
+### mena-market-brief: is Egypt worth entering at 250 EGP a month
+
+**Prompt** (`evals/mena-market-brief/task.md`): should we enter the Egyptian SMB
+cloud accounting market with an Arabic product at 250 EGP per month in 2026 -
+answer as a one-page market brief.
+
+**Before** (`evals/mena-market-brief/baseline/brief.md`), written from the brief
+alone: "estimated at $180 million in 2025 and is expected to grow at 14% CAGR
+through 2030", "prices range from $10 to $50 per month". No source, no method, no
+dated exchange rate, no assumption listed, no competitor row with a price you could
+check. `brief_lint.py`: **35/100, 0 sources, 0 assumptions, 0 competitor rows**.
+
+**After** (`skills/mena-market-brief/examples/sample-brief.md`), following
+`SKILL.md`: the sizing method is stated and the arithmetic shown, every figure
+carries a source and a date, the exchange rate is dated, prices are collected in
+EGP and SAR with the date of collection, competitors are in a table with real price
+points, the regulator is named, and the assumptions are separated from the facts.
+`brief_lint.py`: **100/100, 5 sources, 9 assumptions, 5 competitor rows**.
+
 <a id="structure"></a>
 
 ## Structure
@@ -138,7 +213,7 @@ title, one numeral system, and the same numbers are available as a table.
 craftlab/
 ├── skills/
 │   ├── arabic-rtl-design/   SKILL.md, 5 references, rtl-audit.mjs, before/after examples
-│   ├── arabic-research/     SKILL.md, 4 references, cite_check.py
+│   ├── arabic-research/     SKILL.md, 4 references, cite_check.py, example
 │   ├── arabic-data-viz/     SKILL.md, 4 references, make_chart.mjs, viz-audit.mjs, example
 │   └── mena-market-brief/   SKILL.md, 4 references, brief_lint.py, sample brief
 ├── evals/                   one task, two outputs and one grader per skill
